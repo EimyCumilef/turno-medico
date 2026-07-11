@@ -1,6 +1,6 @@
 import PacienteCard from './PacienteCard'
 
-function ListaPacientes({ pacientes, onEliminar }) {
+function ListaPacientes({ pacientes, onEliminar, onEditar }) {
   if (pacientes.length === 0) {
     return (
       <div style={{
@@ -25,6 +25,7 @@ function ListaPacientes({ pacientes, onEliminar }) {
           key={paciente.id}
           paciente={paciente}
           onEliminar={onEliminar}
+          onEditar={onEditar}
         />
       ))}
     </div>

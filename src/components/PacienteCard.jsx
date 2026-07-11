@@ -1,4 +1,4 @@
-function PacienteCard({ paciente, onEliminar }) {
+function PacienteCard({ paciente, onEliminar, onEditar }) {
   return (
     <div style={{
       backgroundColor: 'white',
@@ -33,23 +33,40 @@ function PacienteCard({ paciente, onEliminar }) {
             🪪 {paciente.rut}
             {paciente.telefono && ` | 📞 ${paciente.telefono}`}
             {paciente.email && ` | ✉️ ${paciente.email}`}
+            {paciente.comuna && ` | 📍 ${paciente.comuna}`}
           </p>
         </div>
       </div>
-      <button
-        onClick={() => onEliminar(paciente.id)}
-        style={{
-          backgroundColor: '#e53935',
-          color: 'white',
-          border: 'none',
-          padding: '8px 16px',
-          borderRadius: '8px',
-          cursor: 'pointer',
-          fontWeight: 600,
-          fontSize: '13px'
-        }}>
-        🗑️ Eliminar
-      </button>
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <button
+          onClick={() => onEditar(paciente)}
+          style={{
+            backgroundColor: '#1a73e8',
+            color: 'white',
+            border: 'none',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: 600,
+            fontSize: '13px'
+          }}>
+          ✏️ Editar
+        </button>
+        <button
+          onClick={() => onEliminar(paciente.id)}
+          style={{
+            backgroundColor: '#e53935',
+            color: 'white',
+            border: 'none',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: 600,
+            fontSize: '13px'
+          }}>
+          🗑️ Eliminar
+        </button>
+      </div>
     </div>
   )
 }

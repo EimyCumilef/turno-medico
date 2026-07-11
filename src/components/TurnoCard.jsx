@@ -7,7 +7,7 @@ const coloresEspecialidad = {
   'Psicología': { bg: '#ede7f6', border: '#673ab7', badge: '#673ab7' },
 }
 
-function TurnoCard({ turno, onEliminar }) {
+function TurnoCard({ turno, onEliminar, onEditar }) {
   const color = coloresEspecialidad[turno.especialidad] || {
     bg: '#f5f5f5', border: '#999', badge: '#999'
   }
@@ -44,20 +44,36 @@ function TurnoCard({ turno, onEliminar }) {
           {turno.medico && ` | 👨‍⚕️ Dr(a). ${turno.medico}`}
         </p>
       </div>
-      <button
-        onClick={() => onEliminar(turno.id)}
-        style={{
-          backgroundColor: '#e53935',
-          color: 'white',
-          border: 'none',
-          padding: '8px 16px',
-          borderRadius: '8px',
-          cursor: 'pointer',
-          fontWeight: 600,
-          fontSize: '13px'
-        }}>
-        🗑️ Eliminar
-      </button>
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <button
+          onClick={() => onEditar(turno)}
+          style={{
+            backgroundColor: '#1a73e8',
+            color: 'white',
+            border: 'none',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: 600,
+            fontSize: '13px'
+          }}>
+          ✏️ Editar
+        </button>
+        <button
+          onClick={() => onEliminar(turno.id)}
+          style={{
+            backgroundColor: '#e53935',
+            color: 'white',
+            border: 'none',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: 600,
+            fontSize: '13px'
+          }}>
+          🗑️ Eliminar
+        </button>
+      </div>
     </div>
   )
 }

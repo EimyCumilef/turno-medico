@@ -1,6 +1,6 @@
 import TurnoCard from './TurnoCard'
 
-function ListaTurnos({ turnos, onEliminar }) {
+function ListaTurnos({ turnos, onEliminar, onEditar }) {
   if (turnos.length === 0) {
     return (
       <div style={{
@@ -25,6 +25,7 @@ function ListaTurnos({ turnos, onEliminar }) {
           key={turno.id}
           turno={turno}
           onEliminar={onEliminar}
+          onEditar={onEditar}
         />
       ))}
     </div>

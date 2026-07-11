@@ -4,14 +4,30 @@ import { useState } from 'react'
 
 function Pacientes({ pacientes, setPacientes }) {
   const [filtro, setFiltro] = useState('')
+  const [pacienteEditando, setPacienteEditando] = useState(null)
 
-  const agregarPaciente = (paciente) => {
-    setPacientes([...pacientes, { ...paciente, id: Date.now() }])
+  const guardarPaciente = (datos) => {
+    if (pacienteEditando) {
+      setPacientes(
+        pacientes.map(p => (p.id === pacienteEditando.id ? { ...p, ...datos } : p))
+      )
+      setPacienteEditando(null)
+    } else {
+      setPacientes([...pacientes, { ...datos, id: Date.now() }])
+    }
   }
 
   const eliminarPaciente = (id) => {
     setPacientes(pacientes.filter(p => p.id !== id))
+    if (pacienteEditando?.id === id) setPacienteEditando(null)
   }
+
+  const iniciarEdicion = (paciente) => {
+    setPacienteEditando(paciente)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const cancelarEdicion = () => setPacienteEditando(null)
 
   const pacientesFiltrados = pacientes.filter(p =>
     p.nombre.toLowerCase().includes(filtro.toLowerCase())
@@ -41,7 +57,11 @@ function Pacientes({ pacientes, setPacientes }) {
         </div>
       </div>
 
-      <PacienteForm onAgregar={agregarPaciente} />
+      <PacienteForm
+        onGuardar={guardarPaciente}
+        pacienteEditando={pacienteEditando}
+        onCancelar={cancelarEdicion}
+      />
 
       {/* Buscador */}
       <div style={{ margin: '20px 0', position: 'relative' }}>
@@ -72,6 +92,7 @@ function Pacientes({ pacientes, setPacientes }) {
       <ListaPacientes
         pacientes={pacientesFiltrados}
         onEliminar={eliminarPaciente}
+        onEditar={iniciarEdicion}
       />
     </div>
   )

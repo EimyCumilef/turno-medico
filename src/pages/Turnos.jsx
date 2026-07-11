@@ -2,16 +2,32 @@ import TurnoForm from '../components/TurnoForm'
 import ListaTurnos from '../components/ListaTurnos'
 import { useState } from 'react'
 
-function Turnos({ turnos, setTurnos }) {
+function Turnos({ turnos, setTurnos, pacientes = [] }) {
   const [filtro, setFiltro] = useState('')
+  const [turnoEditando, setTurnoEditando] = useState(null)
 
-  const agregarTurno = (turno) => {
-    setTurnos([...turnos, { ...turno, id: Date.now() }])
+  const guardarTurno = (datos) => {
+    if (turnoEditando) {
+      setTurnos(
+        turnos.map(t => (t.id === turnoEditando.id ? { ...t, ...datos } : t))
+      )
+      setTurnoEditando(null)
+    } else {
+      setTurnos([...turnos, { ...datos, id: Date.now() }])
+    }
   }
 
   const eliminarTurno = (id) => {
     setTurnos(turnos.filter(t => t.id !== id))
+    if (turnoEditando?.id === id) setTurnoEditando(null)
   }
+
+  const iniciarEdicion = (turno) => {
+    setTurnoEditando(turno)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const cancelarEdicion = () => setTurnoEditando(null)
 
   const turnosFiltrados = turnos.filter(t =>
     t.paciente.toLowerCase().includes(filtro.toLowerCase())
@@ -41,7 +57,12 @@ function Turnos({ turnos, setTurnos }) {
         </div>
       </div>
 
-      <TurnoForm onAgregar={agregarTurno} />
+      <TurnoForm
+        onGuardar={guardarTurno}
+        turnoEditando={turnoEditando}
+        onCancelar={cancelarEdicion}
+        pacientes={pacientes}
+      />
 
       {/* Buscador */}
       <div style={{ margin: '20px 0', position: 'relative' }}>
@@ -72,6 +93,7 @@ function Turnos({ turnos, setTurnos }) {
       <ListaTurnos
         turnos={turnosFiltrados}
         onEliminar={eliminarTurno}
+        onEditar={iniciarEdicion}
       />
     </div>
   )

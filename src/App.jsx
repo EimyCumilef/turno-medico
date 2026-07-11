@@ -3,12 +3,13 @@ import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Pacientes from './pages/Pacientes'
 import Turnos from './pages/Turnos'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
 
 function App() {
   const [paginaActual, setPaginaActual] = useState('home')
-  const [pacientes, setPacientes] = useState([])
-  const [turnos, setTurnos] = useState([])
+  const [pacientes, setPacientes] = useLocalStorage('turnomedico_pacientes', [])
+  const [turnos, setTurnos] = useLocalStorage('turnomedico_turnos', [])
 
   const renderPagina = () => {
     switch (paginaActual) {
@@ -17,7 +18,13 @@ function App() {
       case 'pacientes':
         return <Pacientes pacientes={pacientes} setPacientes={setPacientes} />
       case 'turnos':
-        return <Turnos turnos={turnos} setTurnos={setTurnos} />
+        return (
+          <Turnos
+            turnos={turnos}
+            setTurnos={setTurnos}
+            pacientes={pacientes}
+          />
+        )
       default:
         return <Home totalPacientes={pacientes.length} totalTurnos={turnos.length} />
     }

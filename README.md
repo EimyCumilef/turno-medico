@@ -87,9 +87,11 @@ Se utilizó Claude (Anthropic) como apoyo durante todo el desarrollo de la Evalu
 - Convertir el campo de "paciente" en el formulario de turnos en un selector de pacientes ya registrados (cuando existan), para evitar inconsistencias entre nombres escritos a mano.
 
 **Ajustes realizados por el estudiante:**
-- _(Completar por el estudiante: por ejemplo, cambios de estilos, textos, colores, ajustes a los mensajes de error, decisiones de qué API externa usar finalmente, etc.)_
+- Se probó la app en el navegador y se detectó que la API de comunas del gobierno no respondía ("Failed to fetch"), lo que llevó a decidir cambiarla por otra alternativa.
+- Se verificó el funcionamiento real de la validación de fecha feriada probando con el 16 de julio de 2026 (feriado de Nuestra Señora del Carmen), confirmando que el sistema bloquea correctamente el agendamiento en esa fecha.
 
 **Decisiones tomadas a partir de las sugerencias:**
-- _(Completar por el estudiante: por ejemplo, se aceptó la sugerencia de usar la API de comunas de Chile porque aporta valor real al contexto del CESFAM; se ajustó tal validación porque...)_
+- Se decidió reemplazar la API de comunas por la API de feriados nacionales de Chile (Nager.Date) porque, además de funcionar, aporta más valor real al negocio: evita que el CESFAM agende horas en un día no hábil.
+- Se mantuvo el campo de comuna como texto libre en vez de eliminarlo, para no perder ese dato del paciente aunque ya no dependa de una API externa.
 
 > Nota: esta sección debe complementarse con capturas de pantalla o enlaces a la conversación con la IA, según lo pida tu docente.
